@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee5da">
+  <meta name="description" content="Вяжем вместе — уютная мастерская вязания спицами и крючком.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Вяжем вместе</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="brandmark">✿</div><div><h1>Вяжем вместе</h1><p data-i18n="tagline">Твоя уютная мастерская вязания</p></div></div>
+    <div class="tools"><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="de">Deutsch</option><option value="en">English</option></select><button id="install" class="install" hidden data-i18n="install">Установить</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><span class="eyebrow" data-i18n="welcome">ДОБРО ПОЖАЛОВАТЬ</span><h2 data-i18n="heroTitle">Создавайте красоту петля за петлёй</h2><p data-i18n="heroText">Ищите вдохновение, сохраняйте идеи и создавайте собственные проекты.</p><a class="cta" href="#catalog" data-i18n="browse">Смотреть модели</a></div>
+      <div class="yarn-art" aria-hidden="true"><span>🧶</span><span>🧵</span><span>🪡</span></div>
+    </section>
+    <section class="notice"><strong data-i18n="previewTitle">Стартовая версия проекта</strong><p data-i18n="previewText">Это устанавливаемая демо-версия. Регистрация, общая база схем и реальные покупки будут подключены на следующем этапе.</p></section>
+    <section id="catalog">
+      <div class="section-head"><div><span class="eyebrow" data-i18n="library">БИБЛИОТЕКА</span><h2 data-i18n="catalogTitle">Идеи для вязания</h2></div><div class="filters"><button class="filter active" data-filter="all" data-i18n="all">Все</button><button class="filter" data-filter="knit" data-i18n="needles">Спицы</button><button class="filter" data-filter="crochet" data-i18n="hook">Крючок</button></div></div>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section class="bottom">
+      <h2 data-i18n="yourStudio">Ваша мастерская — в одном месте</h2>
+      <p data-i18n="bottomText">В следующей версии появятся личные проекты, счётчик рядов, редактор схем и покупки премиум-инструкций.</p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Вяжем вместе · <span data-i18n="footer">Демо-версия</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
