@@ -30,7 +30,19 @@
       <h2 data-i18n="yourStudio">Ваша мастерская — в одном месте</h2>
       <p data-i18n="bottomText">В следующей версии появятся личные проекты, счётчик рядов, редактор схем и покупки премиум-инструкций.</p>
     </section>
-  </main>
+     <section id="account" class="bottom">
+      <h2>Личный кабинет</h2>
+      <p>Создайте аккаунт или войдите в свой.</p>
+      <label for="auth-email">Электронная почта</label>
+      <input id="auth-email" type="email" placeholder="Ваш email">
+      <label for="auth-password">Пароль</label>
+      <input id="auth-password" type="password" placeholder="Не менее 6 символов">
+      <button id="signup-btn" type="button">Создать аккаунт</button>
+      <button id="signin-btn" type="button">Войти</button>
+      <button id="signout-btn" type="button" hidden>Выйти</button>
+      <p id="auth-message" aria-live="polite"></p>
+      <p id="auth-user"></p>
+    </section> </main>
   <footer>© <span id="year"></span> Вяжем вместе · <span data-i18n="footer">Демо-версия</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./auth.js"></script>
