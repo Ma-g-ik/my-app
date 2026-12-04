@@ -6,7 +6,7 @@ const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
+window.supabaseClient = client;
 const emailInput = document.getElementById("auth-email");
 const passwordInput = document.getElementById("auth-password");
 const message = document.getElementById("auth-message");
