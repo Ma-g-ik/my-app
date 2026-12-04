@@ -43,7 +43,38 @@ function function render(){
 
 
 
-$("#lang").addEventListener("change",e=>{lang=e.target.value;render()});
+async function loadPatterns(){
+  if(!window.supabaseClient){
+    console.error("Supabase не подключён");
+    return;
+  }
+
+  const {data,error}=await window.supabaseClient
+    .from("patterns")
+    .select("id,title,description,category,image_url,price,is_published")
+    .eq("is_published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error("Ошибка загрузки схем:",error);
+    return;
+  }
+
+  if(data && data.length){
+    patterns=data.map(p=>({
+      id:p.id,
+      kind:p.category,
+      emoji:p.category==="crochet"?"🧶":"🧵",
+      title:p.title,
+      desc:p.description||"",
+      paid:Number(p.price)>0,
+      image_url:p.image_url,
+      price:Number(p.price)||0
+    }));
+
+    render();
+  }
+}$("#lang").addEventListener("change",e=>{lang=e.target.value;render()});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#install").hidden=false});
 $("#install").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#install").hidden=true});
