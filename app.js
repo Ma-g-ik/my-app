@@ -6,7 +6,7 @@ en:{tagline:"Your cozy knitting studio",welcome:"WELCOME",heroTitle:"Create beau
 let patterns=[{id:1,kind:"knit",emoji:"🧶",title:"sweater",desc:"sweaterDesc",paid:false},{id:2,kind:"knit",emoji:"🧢",title:"hat",desc:"hatDesc",paid:false},{id:3,kind:"crochet",emoji:"👜",title:"bag",desc:"bagDesc",paid:true}];
 let lang="ru",filter="all",installPrompt=null;
 const $=s=>document.querySelector(s);
-function function render(){
+function render(){
   const t=translations[lang];
   document.documentElement.lang=lang;
 
