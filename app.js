@@ -6,7 +6,43 @@ en:{tagline:"Your cozy knitting studio",welcome:"WELCOME",heroTitle:"Create beau
 let patterns=[{id:1,kind:"knit",emoji:"🧶",title:"sweater",desc:"sweaterDesc",paid:false},{id:2,kind:"knit",emoji:"🧢",title:"hat",desc:"hatDesc",paid:false},{id:3,kind:"crochet",emoji:"👜",title:"bag",desc:"bagDesc",paid:true}];
 let lang="ru",filter="all",installPrompt=null;
 const $=s=>document.querySelector(s);
-function render(){const t=translations[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});$("#cards").innerHTML=patterns.filter(p=>filter==="all"||p.kind===filter).map(p=>`<article class="card"><div class="card-art">${p.emoji}</div><div class="card-body"><h3>${t[p.title]}</h3><span class="pill">${p.kind==="knit"?t.needles:t.hook}</span><p>${t[p.desc]}</p><span class="pill">${p.paid?t.premium:t.free}</span></div></article>`).join("");}
+function function render(){
+  const t=translations[lang];
+  document.documentElement.lang=lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.dataset.i18n;
+    if(t[k]) el.textContent=t[k];
+  });
+
+  $("#cards").innerHTML=patterns
+    .filter(p=>filter==="all"||p.kind===filter)
+    .map(p=>{
+      const title=t[p.title]||p.title||"";
+      const desc=t[p.desc]||p.desc||"";
+      const art=p.image_url
+        ? `<img src="${p.image_url}" alt="${title}" loading="lazy">`
+        : (p.emoji||"🧶");
+      const priceLabel=p.paid
+        ? (p.price>0 ? `${p.price}` : t.premium)
+        : t.free;
+
+      return `<article class="card">
+        <div class="card-art">${art}</div>
+        <div class="card-body">
+          <h3>${title}</h3>
+          <span class="pill">${p.kind==="knit"?t.needles:t.hook}</span>
+          <p>${desc}</p>
+          <span class="pill">${priceLabel}</span>
+        </div>
+      </article>`;
+    }).join("");
+}
+                                                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                            
+
+
+
 $("#lang").addEventListener("change",e=>{lang=e.target.value;render()});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#install").hidden=false});
