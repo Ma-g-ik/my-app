@@ -35,7 +35,7 @@ function render(){
     `).join("");
 }
 
-}$("#lang").addEventListener("change",e=>{lang=e.target.value;render()});
+$("#lang").addEventListener("change",e=>{lang=e.target.value;render()});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#install").hidden=false});
 $("#install").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#install").hidden=true});
