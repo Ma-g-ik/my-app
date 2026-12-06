@@ -7,7 +7,7 @@ let patterns=[];
 let lang="ru",filter="all",installPrompt=null;
 const $=s=>document.querySelector(s);
 function render(){
-  function render(){
+
   const t=translations[lang];
   document.documentElement.lang=lang;
 
