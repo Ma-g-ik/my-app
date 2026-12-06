@@ -42,4 +42,58 @@ $("#install").addEventListener("click",async()=>{if(!installPrompt)return;instal
 $("#year").textContent=new Date().getFullYear();
 render();
 loadPatterns();
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+async function loadPatterns(){
+  if(!window.supabaseClient) return;
+
+  const {data,error}=await window.supabaseClient
+    .from("patterns")
+    .select("id,title,description,category,image_url,price")
+    .eq("is_published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error("Ошибка загрузки схем:",error);
+    return;
+  }
+
+  patterns=data.map(p=>({
+    id:p.id,
+    kind:p.category,
+    title:p.title,
+    desc:p.description||"",
+    emoji:p.category==="crochet"?"🧶":"🧵",
+    paid:Number(p.price)>0,
+    image_url:p.image_url
+  }));
+
+  render();
+}
+
+async function loadPatterns(){
+  if(!window.supabaseClient) return;
+
+  const {data,error}=await window.supabaseClient
+    .from("patterns")
+    .select("id,title,description,category,image_url,price")
+    .eq("is_published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error("Ошибка загрузки схем:",error);
+    return;
+  }
+
+  patterns=data.map(p=>({
+    id:p.id,
+    kind:p.category,
+    title:p.title,
+    desc:p.description||"",
+    emoji:p.category==="crochet"?"🧶":"🧵",
+    paid:Number(p.price)>0,
+    image_url:p.image_url
+  }));
+
+  render();
+}
+
+ if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
