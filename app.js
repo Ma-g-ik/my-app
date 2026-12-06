@@ -7,7 +7,6 @@ let patterns=[];
 let lang="ru",filter="all",installPrompt=null;
 const $=s=>document.querySelector(s);
 function render(){
-
   const t=translations[lang];
   document.documentElement.lang=lang;
 
@@ -34,7 +33,6 @@ function render(){
       </article>
     `).join("");
 }
-
 $("#lang").addEventListener("change",e=>{lang=e.target.value;render()});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#install").hidden=false});
