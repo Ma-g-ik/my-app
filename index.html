@@ -17,6 +17,29 @@
     <div class="tools"><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="de">Deutsch</option><option value="en">English</option></select><button id="install" class="install" hidden data-i18n="install">Установить</button></div>
   </header>
   <main>
+    <section id="adminPanel" hidden>
+  <h2>Панель администратора</h2>
+
+  <form id="patternForm">
+    <label for="patternTitle">Название схемы</label>
+    <input id="patternTitle" type="text" required>
+
+    <label for="patternDescription">Описание</label>
+    <textarea id="patternDescription"></textarea>
+
+    <label for="patternCategory">Категория</label>
+    <select id="patternCategory">
+      <option value="knit">Спицы</option>
+      <option value="crochet">Крючок</option>
+    </select>
+
+    <label for="patternPrice">Цена</label>
+    <input id="patternPrice" type="number" min="0" step="0.01" value="0">
+
+    <button type="submit">Добавить схему</button>
+    <p id="adminMessage"></p>
+  </form>
+</section>
     <section class="hero">
       <div><span class="eyebrow" data-i18n="welcome">ДОБРО ПОЖАЛОВАТЬ</span><h2 data-i18n="heroTitle">Создавайте красоту петля за петлёй</h2><p data-i18n="heroText">Ищите вдохновение, сохраняйте идеи и создавайте собственные проекты.</p><a class="cta" href="#catalog" data-i18n="browse">Смотреть модели</a></div>
       <div class="yarn-art" aria-hidden="true"><span>🧶</span><span>🧵</span><span>🪡</span></div>
